@@ -1,4 +1,8 @@
 import { Redis } from "@upstash/redis";
+import dotenv from "dotenv";
+
+// Load environment variables
+dotenv.config({ path: ".env.local" });
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL,

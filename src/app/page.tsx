@@ -39,10 +39,11 @@ export default function Home() {
         // once deployed, prefix this with your cloudflare worker url
         // i.e.: https://<name>.<account-name>.workers.dev/api/search?q=${input}
 
-        // const res = await fetch(`/api/search?q=${input}`);
-        const res = await fetch(
-          `https://fastapi.useless007.workers.dev/api/search?q=${input}`
-        );
+        // Use local API for development, Cloudflare Worker for production
+        const res = await fetch(`/api/search?q=${input}`);
+        // const res = await fetch(
+        //   `https://fastapi.useless007.workers.dev/api/search?q=${input}`
+        // );
         const data = (await res.json()) as {
           results: string[];
           duration: number;
@@ -119,7 +120,7 @@ export default function Home() {
                   <div className="h-px w-full bg-zinc-200" />
                   <p className="p-2 text-xs text-zinc-500">
                     Found {searchResults?.results?.length} results in{" "}
-                    {searchResults?.duration.toFixed(0)}ms
+                    {searchResults?.duration?.toFixed(0) || "0"}ms
                   </p>
                 </>
               ) : null}
